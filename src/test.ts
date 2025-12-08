@@ -2,11 +2,13 @@ import {
   mapRawDataToNormalizedVisitArray,
   determineDataMappingFunctionForFile,
 } from "./mappings/mapping";
+import { computeProviderMetrics } from "./mappings/metrics";
 import {
   TransformMap,
   NormalizedDataKey,
   TransformData,
 } from "./mappings/types";
+import { NormalizedVisit } from "./types";
 
 function testMapRawDataToNormalizedVisitArray() {
   console.log("testing testMapToNormalizedVisitArray");
@@ -51,9 +53,45 @@ function testDetermineDataMappingFunctionForFile() {
   console.log("mappingFunction", mappingFunction);
 }
 
+function testComputeMetrics() {
+  console.log("testing compute metrics");
+
+  let data: NormalizedVisit[] = [
+    {
+      providerID: "A",
+      date: "",
+      visits: 100,
+      revenue: 2000,
+    },
+    {
+      providerID: "A",
+      date: "",
+      visits: 1,
+      revenue: 50,
+    },
+    {
+      providerID: "B",
+      date: "",
+      visits: 2,
+      revenue: 12,
+    },
+    {
+      providerID: "B",
+      date: "",
+      visits: 3,
+      revenue: 5,
+    },
+  ];
+
+  console.log("data passed in", data);
+  let computedMetrics = computeProviderMetrics(data);
+  console.log("computed metrics", computedMetrics);
+}
+
 function runTests() {
   testMapRawDataToNormalizedVisitArray();
   testDetermineDataMappingFunctionForFile();
+  testComputeMetrics();
 }
 
 runTests();
