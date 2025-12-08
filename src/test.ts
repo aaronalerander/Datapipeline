@@ -1,4 +1,7 @@
-import { mapRawDataToNormalizedVisitArray } from ".";
+import {
+  determineDataMappingFunctionForFile,
+  mapRawDataToNormalizedVisitArray,
+} from ".";
 import {
   NormalizedDataKey,
   RawDataKey,
@@ -36,8 +39,22 @@ function testMapRawDataToNormalizedVisitArray() {
   console.log("normalized data", normalizedData);
 }
 
+function testDetermineDataMappingFunctionForFile() {
+  console.log("testing determinDataMappingFunctionForFile");
+
+  let data: object[] = [
+    { providerId: "A1", visits: 20, revenue: 4000, date: "2024-02-01" },
+    { providerId: "A1", visits: 25, revenue: 5000, date: "2024-02-02" },
+  ];
+
+  let mappingFunction = determineDataMappingFunctionForFile(data);
+
+  console.log("mappingFunction", mappingFunction);
+}
+
 function runTests() {
   testMapRawDataToNormalizedVisitArray();
+  testDetermineDataMappingFunctionForFile();
 }
 
 runTests();

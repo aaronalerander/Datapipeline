@@ -1,4 +1,5 @@
 import { loadFiles } from "./loadFiles";
+import { KeysToTransformMap } from "./mappings";
 import {
   RawDataKey,
   NormalizedDataKey,
@@ -34,6 +35,38 @@ export function mapRawDataToNormalizedVisitArray(
   }
 
   return normalizedVisits;
+}
+
+export function determineDataMappingFunctionForFile(
+  data: object[]
+): TransformMap | null {
+  if (data.length === 0) {
+    return null;
+  }
+
+  let firstRow = data[0];
+  let firstRowKeys = Object.keys(firstRow as Record<string, unknown>);
+
+  let keysToTransformMap = KeysToTransformMap;
+
+  for (const map of keysToTransformMap) {
+    let mapKeys = map.keys;
+    if (firstRowKeys.length !== mapKeys.length) {
+      continue;
+    }
+    let allKeysFound = true;
+    for (const key of mapKeys) {
+      if (firstRowKeys.includes(key) === false) {
+        allKeysFound = false;
+      }
+    }
+
+    if (allKeysFound === true) {
+      return map.transformMap;
+    }
+  }
+
+  return null;
 }
 
 // main();
