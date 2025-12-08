@@ -1,0 +1,14 @@
+[
+  {
+    "providerId": "A1",
+    "totalVisits": 55,
+    "totalRevenue": 9000,
+    "averageRevenuePerVisits": 163.63636363636363
+  },
+  {
+    "providerId": "B1",
+    "totalVisits": 20,
+    "totalRevenue": 4000,
+    "averageRevenuePerVisits": 200
+  }
+]

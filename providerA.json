@@ -1,4 +1,4 @@
 [
-  { "providerId": "A1", "visits": 20, "revenue": 4000, "date": "2024-02-01" },
-  { "providerId": "A1", "visits": 25, "revenue": 5000, "date": "2024-02-02" }
+  { "providerId": "A1", "visits": 25, "revenue": 4000, "date": "2024-02-01" },
+  { "providerId": "A1", "visits": 30, "revenue": 5000, "date": "2024-02-02" }
 ]

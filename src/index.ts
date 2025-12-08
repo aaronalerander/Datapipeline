@@ -1,3 +1,4 @@
+import { writeFileSync } from "fs";
 import { loadFiles } from "./loadFiles";
 import {
   determineDataMappingFunctionForFile,
@@ -32,6 +33,12 @@ function main() {
   let computedMetrics = computeProviderMetrics(normalizedClaimsData);
 
   console.log("computedMetrics", computedMetrics);
+
+  writeFileSync("aggregated.json", JSON.stringify(computedMetrics));
+
+  console.log(
+    "\nCompleted write to `aggregated.json`, please check file for latest computed metrics!\n"
+  );
 }
 
 main();
