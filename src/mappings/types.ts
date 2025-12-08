@@ -16,7 +16,7 @@ const ProviderATransformMap: TransformMap = new Map<
   [
     "date",
     {
-      key: "ts",
+      key: "date",
       transformFunction: (arg: any) => {
         return new Date(arg as string).toISOString();
       },

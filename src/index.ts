@@ -1,8 +1,32 @@
 import { loadFiles } from "./loadFiles";
+import {
+  determineDataMappingFunctionForFile,
+  mapRawDataToNormalizedVisitArray,
+} from "./mappings/mapping";
+import { NormalizedVisit } from "./types";
 
 function main() {
-  let claimsData = loadFiles();
-  console.log(claimsData);
+  let unnormalizedClaimsData = loadFiles();
+  let normalizedClaimsData: NormalizedVisit[] = [];
+
+  for (const dataFile of unnormalizedClaimsData) {
+    let transformMap = determineDataMappingFunctionForFile(dataFile);
+    if (transformMap === null) {
+      console.log(
+        "Error:Unable to determine data mapping function for file input. Possibly an unsupported data format was provided"
+      );
+      process.exit(1);
+    }
+
+    let normalizedClaims = mapRawDataToNormalizedVisitArray(
+      dataFile,
+      transformMap
+    );
+
+    normalizedClaimsData = normalizedClaimsData.concat(normalizedClaims);
+  }
+
+  console.log(normalizedClaimsData);
 }
 
-// main();
+main();
