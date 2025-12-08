@@ -1,5 +1,6 @@
-import { TransformMap, NormalizedVisit } from "../types";
-import { KeysToTransformMap } from "./types";
+import { NormalizedVisit } from "../types";
+import { KeysToTransformMap } from "./mappingdefinitions";
+import { TransformMap } from "./types";
 
 export function mapRawDataToNormalizedVisitArray(
   providerData: object[],

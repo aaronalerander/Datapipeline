@@ -3,11 +3,10 @@ import {
   determineDataMappingFunctionForFile,
 } from "./mappings/mapping";
 import {
-  NormalizedDataKey,
-  RawDataKey,
-  TransformData,
   TransformMap,
-} from "./types";
+  NormalizedDataKey,
+  TransformData,
+} from "./mappings/types";
 
 function testMapRawDataToNormalizedVisitArray() {
   console.log("testing testMapToNormalizedVisitArray");
