@@ -45,11 +45,30 @@ const ProviderBTransformMap: TransformMap = new Map<
   ["revenue", { key: "rev" }],
 ]);
 
-//TODO: Implement for all 3 (A,B & C)
+const ProviderCKeys: FileFormatKeys = ["id", "numVisits", "rev", "datestamp"];
+const ProviderCTransformMap: TransformMap = new Map<
+  NormalizedDataKey,
+  TransformData
+>([
+  ["providerID", { key: "id" }],
+  [
+    "date",
+    {
+      key: "datestamp",
+      transformFunction: (arg: any) => {
+        return new Date(arg as string).toISOString();
+      },
+    },
+  ],
+  ["visits", { key: "numVisits" }],
+  ["revenue", { key: "rev" }],
+]);
+
 export const KeysToTransformMap: {
   keys: FileFormatKeys;
   transformMap: TransformMap;
 }[] = [
   { keys: ProviderAKeys, transformMap: ProviderATransformMap },
   { keys: ProviderBKeys, transformMap: ProviderBTransformMap },
+  { keys: ProviderCKeys, transformMap: ProviderCTransformMap },
 ];
