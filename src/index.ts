@@ -3,6 +3,7 @@ import {
   determineDataMappingFunctionForFile,
   mapRawDataToNormalizedVisitArray,
 } from "./mappings/mapping";
+import { computeProviderMetrics } from "./mappings/metrics";
 import { NormalizedVisit } from "./types";
 
 function main() {
@@ -26,7 +27,11 @@ function main() {
     normalizedClaimsData = normalizedClaimsData.concat(normalizedClaims);
   }
 
-  console.log(normalizedClaimsData);
+  console.log("normalize ddata", normalizedClaimsData);
+
+  let computedMetrics = computeProviderMetrics(normalizedClaimsData);
+
+  console.log("computedMetrics", computedMetrics);
 }
 
 main();
