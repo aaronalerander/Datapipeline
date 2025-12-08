@@ -1,4 +1,4 @@
-import { NormalizedDataKey, TransformData, TransformMap } from "./types";
+import { NormalizedDataKey, TransformData, TransformMap } from "../types";
 
 type FileFormatKeys = string[];
 

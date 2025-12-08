@@ -1,7 +1,7 @@
 import {
-  determineDataMappingFunctionForFile,
   mapRawDataToNormalizedVisitArray,
-} from ".";
+  determineDataMappingFunctionForFile,
+} from "./mappings/mapping";
 import {
   NormalizedDataKey,
   RawDataKey,
